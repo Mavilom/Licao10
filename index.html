@@ -1,907 +1,786 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <title>Lição 10 - Espírito, Alma e Corpo (CPAD)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lição 11 — O espírito humano e as disciplinas cristãs (14/12/2025)</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --bg-alt: #020617;
-      --card: #111827;
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.1);
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2933;
-      --danger: #f97373;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --radius-lg: 18px;
-      --radius-xl: 24px;
-      --transition-fast: 0.18s ease-out;
+    :root{
+      --bg:#070A12;
+      --panel:#0B1020;
+      --panel2:#0E1630;
+      --text:#EAF0FF;
+      --muted:#A9B6D6;
+      --line:rgba(255,255,255,.10);
+      --glow:rgba(120,190,255,.25);
+      --accent:#79C2FF;
+      --accent2:#A78BFA;
+      --good:#4ADE80;
+      --warn:#FBBF24;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 600px at 18% 12%, rgba(121,194,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(167,139,250,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(74,222,128,.10), transparent 60%),
+        linear-gradient(180deg, #050713, var(--bg));
+      color:var(--text);
+      overflow-x:hidden;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* Subtle grid */
+    .grid{
+      position:fixed; inset:0; pointer-events:none; opacity:.22;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(900px 600px at 50% 10%, black 35%, transparent 70%);
     }
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 16px;
+    header{
+      max-width:1100px; margin:0 auto; padding:28px 18px 8px;
+    }
+    .topbar{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(11,16,32,.85), rgba(11,16,32,.60));
+      box-shadow: 0 0 0 1px rgba(121,194,255,.07) inset, 0 18px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      min-width: 260px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(121,194,255,.9), rgba(121,194,255,.2) 55%, transparent 70%),
+        radial-gradient(circle at 70% 70%, rgba(167,139,250,.8), rgba(167,139,250,.15) 55%, transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 0 40px var(--glow);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-6px;
+      border-radius:18px;
+      border:1px solid rgba(121,194,255,.10);
+      filter: blur(.2px);
+    }
+    .brand h1{
+      font-size: 15px; margin:0; letter-spacing:.3px; font-weight:700;
+    }
+    .brand .sub{
+      margin:2px 0 0;
+      font-size:12px; color:var(--muted);
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto 80px;
+    .controls{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .dot{width:7px;height:7px;border-radius:999px;background:var(--good);box-shadow:0 0 10px rgba(74,222,128,.45)}
+    .search{
+      position:relative; min-width:260px; max-width:360px; flex:1;
+    }
+    .search input{
+      width:100%;
+      padding:10px 12px 10px 36px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    .search input::placeholder{color:rgba(169,182,214,.7)}
+    .search svg{
+      position:absolute; left:12px; top:50%; transform:translateY(-50%);
+      opacity:.75;
+    }
+    .btn{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(121,194,255,.18), rgba(255,255,255,.04));
+      color:var(--text);
+      cursor:pointer;
+      font-weight:600;
+      font-size:12px;
+      transition: transform .08s ease, border-color .2s ease;
+    }
+    .btn:hover{border-color: rgba(121,194,255,.35)}
+    .btn:active{transform: translateY(1px)}
+
+    main{
+      max-width:1100px; margin:0 auto; padding: 14px 18px 42px;
+      display:grid; grid-template-columns: 320px 1fr; gap:16px;
+    }
+    @media (max-width: 980px){
+      main{grid-template-columns: 1fr; }
+      .search{min-width: 100%;}
     }
 
-    header {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(37, 99, 235, 0.18));
-      border-radius: 24px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(148, 163, 184, 0.32);
+    .panel{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(11,16,32,.75), rgba(11,16,32,.55));
+      box-shadow: 0 0 0 1px rgba(121,194,255,.06) inset, 0 18px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
     }
-
-    header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 10% 0, rgba(255,255,255,0.14), transparent 60%);
-      opacity: 0.8;
-      pointer-events: none;
+    .panel .hd{
+      padding:14px 14px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
-
-    header h1 {
-      font-size: 1.6rem;
-      margin-bottom: 4px;
-    }
-
-    header h2 {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    header .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    header .meta span {
-      background: rgba(15, 23, 42, 0.7);
-      border-radius: 999px;
-      padding: 4px 10px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      backdrop-filter: blur(10px);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    header .meta span strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 18px;
-    }
-
-    @media (max-width: 880px) {
-      main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: radial-gradient(circle at top left, rgba(55, 65, 81, 0.22), #020617 60%);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px 18px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 600;
+    .panel .hd h2{
+      margin:0;
+      font-size:13px; letter-spacing:.25px;
+      color:rgba(234,240,255,.92);
+      font-weight:800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
-
-    .chip {
-      font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      color: var(--muted);
+    .panel .bd{padding: 12px 14px 16px;}
+    .kpi{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
     }
-
-    .card-body {
-      font-size: 0.92rem;
-      color: var(--text);
+    .kpi .box{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
     }
-
-    .card-body p + p {
-      margin-top: 6px;
+    .kpi .label{font-size:11px; color:var(--muted)}
+    .kpi .value{margin-top:4px; font-size:12px; font-weight:800; color:var(--text)}
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      font-size:12px;
+      color:rgba(234,240,255,.88);
+      cursor:pointer;
+      user-select:none;
+      transition: border-color .2s ease, transform .08s ease;
     }
+    .tag:hover{border-color: rgba(121,194,255,.35)}
+    .tag:active{transform: translateY(1px)}
 
-    .highlight {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px dashed rgba(148, 163, 184, 0.4);
-      margin: 8px 0;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .nav{
+      display:flex; flex-direction:column; gap:8px;
+      padding: 10px 14px 14px;
     }
-
-    .verse-btn {
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--accent);
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      margin: 0 3px 3px 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border var(--transition-fast);
+    .nav a{
+      text-decoration:none;
+      color: rgba(234,240,255,.9);
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.03);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      transition: border-color .2s ease, background .2s ease;
     }
-
-    .verse-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-      background: rgba(30, 64, 175, 0.6);
-      border-color: rgba(251, 191, 36, 0.7);
+    .nav a:hover{
+      border-color: rgba(121,194,255,.30);
+      background: rgba(121,194,255,.06);
     }
+    .nav small{color: var(--muted); font-size:11px}
 
-    .subheading {
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-top: 8px;
-      margin-bottom: 2px;
-      color: #f9fafb;
+    /* Content sections */
+    .content{
+      padding: 4px 0 0;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
     }
-
-    ul {
-      padding-left: 18px;
-      margin-top: 4px;
-      font-size: 0.9rem;
+    .section{
+      padding: 14px;
     }
-
-    ul li + li {
-      margin-top: 2px;
+    .title{
+      margin:0 0 8px;
+      font-size: 18px;
+      letter-spacing: .2px;
     }
-
-    .tagline {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .muted{color:var(--muted)}
+    .divider{
+      height:1px; background:rgba(255,255,255,.10);
+      margin:12px 0;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      color: var(--muted);
-      margin-right: 6px;
+    .callout{
+      border:1px solid rgba(121,194,255,.22);
+      background: linear-gradient(180deg, rgba(121,194,255,.10), rgba(255,255,255,.03));
+      border-radius:16px;
+      padding:12px;
+      box-shadow: 0 0 0 1px rgba(121,194,255,.05) inset;
     }
-
-    /* Perguntas de revisão */
-    .qa-item {
-      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 6px 0;
+    .callout h3{
+      margin:0 0 6px;
+      font-size:13px;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+      color: rgba(234,240,255,.92);
     }
+    .callout p{margin:0; color:rgba(234,240,255,.88); font-size:13px}
 
-    .qa-question {
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px;
+      padding:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
     }
+    .card h3{margin:0 0 8px; font-size:14px}
+    .card p{margin:0 0 10px; color:rgba(234,240,255,.90); font-size:13px}
+    .card ul{margin:0; padding-left:18px; color:rgba(234,240,255,.90); font-size:13px}
+    .card li{margin:6px 0}
 
-    .qa-question span {
-      font-weight: 500;
+    .verse{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+      color:rgba(234,240,255,.92);
+      cursor:pointer;
+      user-select:none;
+      transition: border-color .2s ease, transform .08s ease, background .2s ease;
+      margin:2px 2px;
+      white-space:nowrap;
     }
-
-    .qa-toggle {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .verse:hover{
+      border-color: rgba(121,194,255,.35);
+      background: rgba(121,194,255,.06);
     }
-
-    .qa-answer {
-      display: none;
-      margin-top: 4px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .qa-item.open .qa-answer {
-      display: block;
-    }
-
-    .qa-item.open .qa-toggle {
-      color: var(--accent);
+    .verse:active{transform: translateY(1px)}
+    .vicon{
+      width:14px; height:14px; opacity:.9;
+      filter: drop-shadow(0 0 10px rgba(121,194,255,.25));
     }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 40;
-      backdrop-filter: blur(4px);
+    .backdrop{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background: rgba(0,0,0,.55);
+      padding: 18px;
+      z-index: 50;
     }
-
-    .modal {
-      background: radial-gradient(circle at top, rgba(30,64,175,0.18), #020617 60%);
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
-      max-width: 560px;
-      width: calc(100% - 32px);
-      padding: 18px 18px 16px;
+    .modal{
+      width: min(920px, 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(11,16,32,.92), rgba(11,16,32,.75));
+      box-shadow: 0 24px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(121,194,255,.08) inset;
+      backdrop-filter: blur(10px);
+      overflow:hidden;
     }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 12px;
+    .modal .mh{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
-
-    .modal-title {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #f9fafb;
+    .modal .mh h4{
+      margin:0; font-size:13px; letter-spacing:.2px;
+      color: rgba(234,240,255,.92);
+      text-transform: uppercase;
     }
-
-    .modal-ref {
-      font-size: 0.82rem;
-      color: var(--accent);
+    .modal .mb{padding: 12px 14px 14px;}
+    .modal pre{
+      margin:0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(234,240,255,.92);
+      font-size: 13px;
+      line-height: 1.55;
     }
-
-    .modal-close {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1.1rem;
-      line-height: 1;
-      transition: color var(--transition-fast), transform var(--transition-fast);
+    .modal .actions{
+      display:flex; gap:10px; justify-content:flex-end; padding: 12px 14px;
+      border-top: 1px solid rgba(255,255,255,.10);
     }
-
-    .modal-close:hover {
-      color: var(--danger);
-      transform: scale(1.08);
-    }
-
-    .modal-body {
-      font-size: 0.9rem;
+    .ghost{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
       color: var(--text);
-      margin-bottom: 10px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+    }
+    .ghost:hover{border-color: rgba(121,194,255,.35)}
+    .primary{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(121,194,255,.35);
+      background: linear-gradient(180deg, rgba(121,194,255,.22), rgba(167,139,250,.10));
+      color: var(--text);
+      cursor:pointer;
+      font-weight:800;
+      font-size:12px;
     }
 
-    .modal-body p + p {
-      margin-top: 6px;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .modal-footer button {
-      border-radius: 999px;
-      border: 1px solid rgba(156, 163, 175, 0.6);
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .modal-footer button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Rodapé pequeno */
-    footer {
-      margin-top: 24px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
+    /* Print */
+    @media print{
+      body{background:#fff; color:#000}
+      .grid,.controls,.nav,.tagrow,.chip,.btn{display:none!important}
+      .panel{box-shadow:none; background:#fff}
+      .verse{border:1px solid #666; color:#000; background:#fff}
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Cabeçalho -->
-    <header>
-      <h1>Lição 10 — Espírito: O âmago da vida humana</h1>
-      <h2>4º Trimestre de 2025 · Revista Adultos CPAD</h2>
-      <div class="meta">
-        <span><strong>Data:</strong> 07/12/2025</span>
-        <span><strong>Comentarista:</strong> Silas Queiroz</span>
-        <span><strong>Texto Áureo:</strong>
-          <button class="verse-btn" data-verse-id="zc12-1">Zc 12.1</button>
-        </span>
-        <span><strong>Leitura em Classe:</strong>
-          <button class="verse-btn" data-verse-id="gn2-7">Gn 2.7</button>
-          <button class="verse-btn" data-verse-id="ec12-7">Ec 12.7</button>
-          <button class="verse-btn" data-verse-id="zc12-1">Zc 12.1</button>
-          <button class="verse-btn" data-verse-id="jo4-24">Jo 4.24</button>
-        </span>
-      </div>
-    </header>
+  <div class="grid"></div>
 
-    <main>
-      <!-- Coluna principal -->
-      <section>
-        <!-- Objetivos -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">Objetivos da Lição</div>
-            <span class="chip">Planejamento de Aula</span>
-          </div>
-          <div class="card-body">
-            <p class="tagline">Use estes objetivos como “norte” da aula:</p>
-            <ul>
-              <li><strong>I.</strong> Expor que o espírito humano foi concedido diretamente por Deus, como parte essencial da natureza humana, capacitando-nos a ter comunhão com o Criador.</li>
-              <li><strong>II.</strong> Enfatizar que o pecado pode enraizar-se no espírito, gerando atitudes como soberba, inveja e vanglória.</li>
-              <li><strong>III.</strong> Mostrar que a regeneração espiritual é a base para uma vida de adoração genuína, vivida “em espírito e em verdade”.</li>
-            </ul>
-            <div class="highlight">
-              <strong>Verdade Prática:</strong><br>
-              Uma vez livre, nossa alma recebe vida espiritual e dirige nosso corpo para adorar e servir ao Criador.
-            </div>
-          </div>
-        </article>
-
-        <!-- Tópico I -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">I. O Sopro Divino: A Concessão do Espírito</div>
-            <span class="chip">Origem do espírito humano</span>
-          </div>
-          <div class="card-body">
-            <p class="subheading">1. O fôlego da vida</p>
-            <p>
-              Deus formou o homem do pó da terra e, em seguida, soprou nele o fôlego da vida
-              <button class="verse-btn" data-verse-id="gn2-7">Gn 2.7</button>. 
-              Nesse ato singular, o homem deixou de ser apenas matéria formada e tornou-se alma vivente, dotado de corpo, alma e espírito.
-            </p>
-            <p>
-              O espírito é a parte mais profunda e íntima do ser humano, por meio da qual podemos nos relacionar com Deus.
-              A vida que procede de Deus alcança primeiro o espírito, depois a alma, e então se expressa através do corpo.
-            </p>
-
-            <p class="subheading">2. A singularidade do espírito</p>
-            <p>
-              A Bíblia registra que Deus “forma o espírito do homem dentro dele”
-              <button class="verse-btn" data-verse-id="zc12-1">Zc 12.1</button>,
-              e afirma que, na morte, o pó volta à terra, mas o espírito volta a Deus, que o deu
-              <button class="verse-btn" data-verse-id="ec12-7">Ec 12.7</button>.
-              Esses textos destacam a origem divina do espírito humano e sua continuidade além da morte.
-            </p>
-            <p>
-              Ao longo das Escrituras, encontramos momentos em que “alma” e “espírito” são usados para se referir à parte imaterial como um todo. 
-              Porém, textos específicos apontam para uma distinção funcional entre ambos, e isso não deve ser ignorado na reflexão teológica.
-            </p>
-
-            <p class="subheading">3. A tênue divisão entre alma e espírito</p>
-            <p>
-              O Novo Testamento traz uma referência clara à composição tríplice do ser humano: “espírito, alma e corpo”
-              <button class="verse-btn" data-verse-id="ts5-23">1Ts 5.23</button>. 
-              Além disso, a Palavra de Deus é descrita como capaz de penetrar até à divisão de alma e espírito
-              <button class="verse-btn" data-verse-id="hb4-12">Hb 4.12</button>.
-            </p>
-            <p>
-              Isso mostra que a distinção existe, embora seja tão profunda que apenas Deus, por sua Palavra, pode discerni-la de forma perfeita.
-              Para o crente, é um convite a permitir que o Senhor alcance o íntimo do seu ser, e não apenas a superfície.
-            </p>
-
-            <div class="highlight">
-              <strong>Para interação em classe:</strong><br>
-              Pergunte: <em>“O que diferencia, na prática, alguém que apenas conhece sobre Deus de alguém que se relaciona com Deus em espírito?”</em>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tópico II -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">II. Espírito, Pecado e Santificação</div>
-            <span class="chip">Santificação de dentro para fora</span>
-          </div>
-          <div class="card-body">
-            <p class="subheading">1. Pecados do espírito</p>
-            <p>
-              Além dos pecados do corpo (como a prostituição) e dos pecados da alma (como maus pensamentos),
-              a Bíblia fala de pecados que se enraízam no espírito: orgulho, soberba, vanglória, arrogância e inveja
-              <button class="verse-btn" data-verse-id="pv16-18">Pv 16.18–19</button>.
-            </p>
-            <p>
-              Tais pecados são, muitas vezes, sutis e mascarados. Eles geram contendas, rupturas de relacionamentos 
-              e até divisões na igreja
-              <button class="verse-btn" data-verse-id="tg3-13-16">Tg 3.13–16</button>. 
-              Exemplos como o de Sambalate e Tobias, que se opuseram à obra em Neemias, mostram como a soberba e a inveja podem se manifestar
-              <button class="verse-btn" data-verse-id="ne4-1-8">Ne 4.1–8</button>.
-            </p>
-
-            <p class="subheading">2. A raiz do pecado no “coração”</p>
-            <p>
-              Jesus ensina que os males procedem do coração
-              <button class="verse-btn" data-verse-id="mt15-19">Mt 15.19</button>, 
-              apontando para o interior do ser humano como a raiz da corrupção. 
-              A Bíblia usa “coração” para se referir justamente a essa dimensão mais profunda, interior — a esfera do espírito.
-            </p>
-            <p>
-              A verdadeira santificação começa nesse lugar: Deus promete um novo coração e um novo espírito
-              <button class="verse-btn" data-verse-id="ez36-26-27">Ez 36.26–27</button>, 
-              e o Espírito Santo atua em nós para mortificar as obras da carne
-              <button class="verse-btn" data-verse-id="rm8-10-13">Rm 8.10–13</button>.
-            </p>
-
-            <p class="subheading">3. Vencendo o pecado pela graça</p>
-            <p>
-              Não vencemos o pecado apenas com força de vontade ou regramentos externos. 
-              A Escritura afirma que “o pecado não terá domínio” sobre nós, porque não estamos debaixo da lei, mas da graça
-              <button class="verse-btn" data-verse-id="rm6-14">Rm 6.14</button>.
-            </p>
-            <p>
-              A obra de Cristo, consumada de uma vez por todas
-              <button class="verse-btn" data-verse-id="hb10-10">Hb 10.10</button>,
-              e a ação da “lei do Espírito de vida” em Cristo
-              <button class="verse-btn" data-verse-id="rm8-2-4">Rm 8.2–4</button>,
-              tornam possível a santificação real e progressiva.
-            </p>
-            <p>
-              O caminho passa pela humildade, mansidão e esvaziamento de si, no modelo de Cristo
-              <button class="verse-btn" data-verse-id="fp2-3-8">Fp 2.3–8</button>. 
-              Contendas e disputas não combinam com o servo do Senhor
-              <button class="verse-btn" data-verse-id="tm2-24">2Tm 2.24</button>.
-            </p>
-
-            <div class="highlight">
-              <strong>Para discussão:</strong><br>
-              <ul>
-                <li>Quais pecados do espírito são mais difíceis de admitir?</li>
-                <li>Como a graça de Deus trata o orgulho e a inveja dentro de nós?</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tópico III -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">III. Regeneração e Adoração</div>
-            <span class="chip">Adorar em espírito e em verdade</span>
-          </div>
-          <div class="card-body">
-            <p class="subheading">1. O novo nascimento e o espírito regenerado</p>
-            <p>
-              A vitória sobre o pecado começa com o novo nascimento
-              <button class="verse-btn" data-verse-id="jo3-5-8">Jo 3.5–8</button>, 
-              pelo qual Deus vivifica o nosso espírito e nos tira da condição de morte espiritual
-              <button class="verse-btn" data-verse-id="ef2-1-6">Ef 2.1–6</button>.
-            </p>
-            <p>
-              Sem essa obra interior, a religiosidade se torna apenas forma externa, aparência de piedade
-              <button class="verse-btn" data-verse-id="tm3-5">2Tm 3.5</button>, 
-              e até mesmo a interpretação bíblica passa a seguir desejos próprios
-              <button class="verse-btn" data-verse-id="tm4-3">2Tm 4.3</button>.
-            </p>
-
-            <p class="subheading">2. Em espírito e em verdade</p>
-            <p>
-              Jesus corrige o entendimento da samaritana, que estava focada no lugar de adoração
-              <button class="verse-btn" data-verse-id="jo4-20">Jo 4.20</button>, 
-              e ensina que Deus é Espírito e que Ele busca adoradores que o adorem em espírito e em verdade
-              <button class="verse-btn" data-verse-id="jo4-24">Jo 4.24</button>.
-            </p>
-            <p>
-              Adorar em espírito e em verdade significa:
-            </p>
-            <ul>
-              <li>Adorar com um espírito regenerado, sensível e obediente ao Senhor.</li>
-              <li>Adorar conforme a verdade revelada nas Escrituras
-                <button class="verse-btn" data-verse-id="jo7-38">Jo 7.38</button>.
-              </li>
-            </ul>
-
-            <p class="subheading">3. Um espírito quebrantado em adoração</p>
-            <p>
-              Deus não despreza um coração quebrantado e contrito
-              <button class="verse-btn" data-verse-id="sl51-17">Sl 51.17</button>. 
-              A adoração autêntica nasce de um espírito humilde, dependente e sincero, sem desejo de autopromoção
-              <button class="verse-btn" data-verse-id="co11-3">2Co 11.3</button>.
-            </p>
-            <p>
-              O Pentecostalismo clássico, quando bíblico, valoriza essa simplicidade e esse quebrantamento, mantendo Cristo no centro e rejeitando práticas estranhas às Escrituras
-              <button class="verse-btn" data-verse-id="is42-8">Is 42.8</button>.
-            </p>
-
-            <div class="highlight">
-              <strong>Aplicação final:</strong><br>
-              Convide a classe a um momento de oração silenciosa, pedindo:
-              <em>“Senhor, sonda o meu espírito, quebra o que precisa ser quebrado e renova em mim um espírito reto.”</em>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Coluna lateral (apoio ao professor) -->
-      <aside>
-        <!-- Leitura Diária -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">Leitura Diária</div>
-            <span class="chip">Devocional da Semana</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>Segunda:</strong> 
-                Há um espírito no homem — 
-                <button class="verse-btn" data-verse-id="jo32-8">Jó 32.8</button>
-              </li>
-              <li><strong>Terça:</strong> 
-                A graça no espírito — 
-                <button class="verse-btn" data-verse-id="fm1-25">Fm 1.25</button>
-              </li>
-              <li><strong>Quarta:</strong> 
-                Humilde de espírito — 
-                <button class="verse-btn" data-verse-id="pv16-18">Pv 16.18–19</button>
-              </li>
-              <li><strong>Quinta:</strong> 
-                Fervorosos no espírito — 
-                <button class="verse-btn" data-verse-id="rm12-11">Rm 12.11</button>
-              </li>
-              <li><strong>Sexta:</strong> 
-                A oração de Estêvão — 
-                <button class="verse-btn" data-verse-id="at7-59">At 7.59</button>
-              </li>
-              <li><strong>Sábado:</strong> 
-                O Senhor seja com o teu espírito — 
-                <button class="verse-btn" data-verse-id="tm4-22">2Tm 4.22</button>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Aplicação -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">Aplicação da Lição</div>
-            <span class="chip">Vida diária</span>
-          </div>
-          <div class="card-body">
-            <p>
-              Esta lição nos convida a reconhecer que somos, essencialmente, seres espirituais. 
-              Nosso espírito foi criado para viver em comunhão com Deus, e precisa ser mantido sensível à sua voz.
-            </p>
-            <p>
-              Desafios práticos para a semana:
-            </p>
-            <ul>
-              <li>Reservar tempo diário para oração e leitura bíblica, buscando comunhão com Deus em espírito.</li>
-              <li>Pedir ao Senhor que revele e trate pecados do espírito (orgulho, inveja, vaidade espiritual).</li>
-              <li>Examinar a própria adoração: tem sido sincera, humilde e centrada em Cristo?</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Perguntas de revisão -->
-        <article class="card">
-          <div class="card-header">
-            <div class="card-title">Revisando o Conteúdo</div>
-            <span class="chip">Perguntas para fixação</span>
-          </div>
-          <div class="card-body">
-            <div class="qa-item">
-              <div class="qa-question">
-                <span>1. Que ato divino demonstra a doação do espírito ao ser humano?</span>
-                <span class="qa-toggle">mostrar</span>
-              </div>
-              <div class="qa-answer">
-                O ato em que Deus formou o homem do pó da terra e soprou em suas narinas o fôlego da vida, tornando-o alma vivente
-                <button class="verse-btn" data-verse-id="gn2-7">Gn 2.7</button>.
-              </div>
-            </div>
-
-            <div class="qa-item">
-              <div class="qa-question">
-                <span>2. Quais textos do NT destacam a tríplice composição humana?</span>
-                <span class="qa-toggle">mostrar</span>
-              </div>
-              <div class="qa-answer">
-                <button class="verse-btn" data-verse-id="ts5-23">1Ts 5.23</button>
-                e 
-                <button class="verse-btn" data-verse-id="hb4-12">Hb 4.12</button>, 
-                que mencionam espírito, alma e corpo, e falam da Palavra que penetra até à divisão de alma e espírito.
-              </div>
-            </div>
-
-            <div class="qa-item">
-              <div class="qa-question">
-                <span>3. Dê exemplos de pecados do espírito.</span>
-                <span class="qa-toggle">mostrar</span>
-              </div>
-              <div class="qa-answer">
-                Orgulho, soberba, vanglória, arrogância e inveja
-                <button class="verse-btn" data-verse-id="pv16-18">Pv 16.18–19</button>.
-              </div>
-            </div>
-
-            <div class="qa-item">
-              <div class="qa-question">
-                <span>4. Onde o pecado se enraíza, segundo a Bíblia?</span>
-                <span class="qa-toggle">mostrar</span>
-              </div>
-              <div class="qa-answer">
-                No “coração”, isto é, no interior do ser humano, na dimensão espiritual
-                <button class="verse-btn" data-verse-id="mt15-19">Mt 15.19</button>.
-              </div>
-            </div>
-
-            <div class="qa-item">
-              <div class="qa-question">
-                <span>5. Como vencer a força do pecado arraigado no espírito?</span>
-                <span class="qa-toggle">mostrar</span>
-              </div>
-              <div class="qa-answer">
-                Deixando de confiar em nós mesmos e dependendo inteiramente da graça de Deus e da obra de Cristo
-                <button class="verse-btn" data-verse-id="rm6-14">Rm 6.14</button>,
-                pela santificação que Ele realizou de uma vez por todas
-                <button class="verse-btn" data-verse-id="hb10-10">Hb 10.10</button>.
-              </div>
-            </div>
-          </div>
-        </article>
-      </aside>
-    </main>
-
-    <footer>
-      Sugestão: use este material como roteiro, adaptando a linguagem à sua classe e deixando espaço para perguntas, testemunhos e momentos de oração.
-    </footer>
-  </div>
-
-  <!-- Modal de Versículos -->
-  <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header">
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
         <div>
-          <div class="modal-title" id="modal-title">Verso bíblico</div>
-          <div class="modal-ref" id="modal-ref"></div>
+          <h1>Lição 11 — O espírito humano e as disciplinas cristãs</h1>
+          <div class="sub">Resumo completo do estudo (14/12/2025) • Interface com “ar tecnológico” • Versículos em modal</div>
         </div>
-        <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
       </div>
-      <div class="modal-body" id="modal-body"></div>
-      <div class="modal-footer">
-        <button id="modal-ok">Fechar</button>
+
+      <div class="controls">
+        <div class="chip"><span class="dot"></span>Modo Estudo</div>
+
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21l-4.3-4.3m1.8-5.2a7 7 0 11-14 0 7 7 0 0114 0z" stroke="rgba(234,240,255,.8)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Pesquisar no estudo (ex.: piedade, jejum, disciplina...)" />
+        </div>
+
+        <button class="btn" id="expandAllBtn" type="button">Abrir texto de 1Tm 4.6-8,13-16</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sidebar -->
+    <aside class="panel">
+      <div class="hd">
+        <h2>Visão geral</h2>
+        <small class="muted">Navegação rápida</small>
+      </div>
+      <div class="bd">
+        <div class="kpi">
+          <div class="box">
+            <div class="label">Data</div>
+            <div class="value">14/12/2025</div>
+          </div>
+          <div class="box">
+            <div class="label">Tema</div>
+            <div class="value">Disciplinas</div>
+          </div>
+          <div class="box">
+            <div class="label">Texto Áureo</div>
+            <div class="value"><span class="verse" data-verse="1Tm 4.8">1Tm 4.8</span></div>
+          </div>
+          <div class="box">
+            <div class="label">Base em Classe</div>
+            <div class="value"><span class="verse" data-verse="1Tm 4.6-8,13-16">1Tm 4.6-8,13-16</span></div>
+          </div>
+        </div>
+
+        <div class="tagrow">
+          <div class="tag" data-jump="#sec-ideia">Ideia central</div>
+          <div class="tag" data-jump="#sec-1">Tópico 1</div>
+          <div class="tag" data-jump="#sec-2">Tópico 2</div>
+          <div class="tag" data-jump="#sec-3">Tópico 3</div>
+          <div class="tag" data-jump="#sec-conc">Conclusão</div>
+          <div class="tag" data-jump="#sec-leituras">Leitura diária</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a href="#sec-ideia"><span>Texto-base e ideia central</span><small>01</small></a>
+        <a href="#sec-1"><span>1) Piedade e disciplinas</span><small>02</small></a>
+        <a href="#sec-2"><span>2) Desafio das disciplinas</span><small>03</small></a>
+        <a href="#sec-3"><span>3) Luta espiritual</span><small>04</small></a>
+        <a href="#sec-conc"><span>Conclusão</span><small>05</small></a>
+        <a href="#sec-leituras"><span>Leitura diária</span><small>06</small></a>
+        <a href="#sec-classe"><span>Texto em classe (integral)</span><small>07</small></a>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <section class="panel content">
+      <div class="section" id="sec-ideia">
+        <h2 class="title">Texto-base e ideia central</h2>
+        <div class="callout">
+          <h3>Essência do ensino</h3>
+          <p>
+            Paulo ensina a Timóteo que a vida cristã saudável exige treino espiritual: rejeitar o que é profano,
+            persistir na Palavra, vigiar a própria vida e perseverar na doutrina
+            (<span class="verse" data-verse="1Tm 4.6-8,13-16">1Tm 4.6-8,13-16</span>).
+            Isso se conecta ao Texto Áureo
+            (<span class="verse" data-verse="1Tm 4.8">1Tm 4.8</span>)
+            e à Verdade Prática: disciplinas espirituais fortalecem o espírito como exercícios fortalecem o corpo.
+          </p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-1">
+        <h2 class="title">1) A piedade e as disciplinas cristãs</h2>
+
+        <div class="card" data-search="exercício corporal piedade utilidade eternidade paulo jesus trabalho atividade">
+          <h3>1.1 Exercício corporal x piedade</h3>
+          <p>
+            Paulo usa um paralelo claro: o exercício físico tem utilidade limitada ao tempo presente, mas a piedade
+            traz proveito para a vida presente e para a eternidade
+            (<span class="verse" data-verse="1Tm 4.8">1Tm 4.8</span>).
+            Isso não nega o valor do esforço físico e do trabalho/atividade, lembrando o ritmo intenso de Paulo e o
+            ministério ativo de Jesus
+            (<span class="verse" data-verse="2Co 11.26">2Co 11.26</span>;
+             <span class="verse" data-verse="Mt 9.35">Mt 9.35</span>).
+          </p>
+        </div>
+
+        <div class="card" data-search="piedade interna externa aparência religiosa fariseus escribas justiça misericórdia fidelidade próximo">
+          <h3>1.2 Piedade interna e externa</h3>
+          <p>A piedade bíblica não é só aparência religiosa. Ela envolve:</p>
+          <ul>
+            <li><strong>Interior:</strong> temor, reverência e devoção sincera a Deus.</li>
+            <li><strong>Exterior:</strong> práticas reais (oração, jejum, leitura da Palavra) que devem brotar de um coração verdadeiro.</li>
+          </ul>
+          <p>
+            O perigo é valorizar somente o “lado de fora”, como fizeram escribas e fariseus
+            (<span class="verse" data-verse="Mt 23.5-7,14-23,28">Mt 23.5-7,14-23,28</span>).
+            A piedade autêntica inclui justiça, misericórdia e fidelidade a Deus e ao próximo
+            (<span class="verse" data-verse="Mt 23.23">Mt 23.23</span>;
+             <span class="verse" data-verse="Cl 3.23">Cl 3.23</span>;
+             <span class="verse" data-verse="Tg 2.14-17">Tg 2.14-17</span>).
+          </p>
+        </div>
+
+        <div class="card" data-search="discrição exibicionismo oração jejum palco recompensa coletiva propósito">
+          <h3>1.3 Piedade com discrição (sem exibicionismo)</h3>
+          <p>
+            Jesus advertiu que oração e jejum não são palco. Devem ser feitos com discrição
+            (<span class="verse" data-verse="Mt 6.5,6,16-18">Mt 6.5,6,16-18</span>).
+            Ele inclusive orienta atitudes práticas para não “parecer” jejuar
+            (<span class="verse" data-verse="Mt 6.17,18">Mt 6.17,18</span>).
+            O jejum pode ser anunciado quando for coletivo, com propósito comum
+            (<span class="verse" data-verse="Et 4.16">Et 4.16</span>).
+          </p>
+          <div class="divider"></div>
+          <p class="muted">
+            Versículos citados neste tópico:
+            <span class="verse" data-verse="1Tm 4.8">1Tm 4.8</span>
+            <span class="verse" data-verse="2Co 11.26">2Co 11.26</span>
+            <span class="verse" data-verse="Mt 9.35">Mt 9.35</span>
+            <span class="verse" data-verse="Mt 23.5-7,14-23,28">Mt 23.5-7,14-23,28</span>
+            <span class="verse" data-verse="Mt 23.23">Mt 23.23</span>
+            <span class="verse" data-verse="Cl 3.23">Cl 3.23</span>
+            <span class="verse" data-verse="Tg 2.14-17">Tg 2.14-17</span>
+            <span class="verse" data-verse="Mt 6.5,6,16-18">Mt 6.5,6,16-18</span>
+            <span class="verse" data-verse="Mt 6.17,18">Mt 6.17,18</span>
+            <span class="verse" data-verse="Et 4.16">Et 4.16</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-2">
+        <h2 class="title">2) O desafio das disciplinas espirituais</h2>
+
+        <div class="card" data-search="analogia corpo atrofia enfraquecimento retomar forças reagir exortação">
+          <h3>2.1 A analogia do corpo</h3>
+          <p>
+            Assim como o corpo “desaprende” a se exercitar quando fica parado, o espírito também perde ritmo quando se abandona
+            oração, jejum e Bíblia. O resultado é enfraquecimento e “atrofia” espiritual. A exortação bíblica é reagir e retomar
+            forças (<span class="verse" data-verse="Hb 12.12">Hb 12.12</span>;
+            <span class="verse" data-verse="Jl 3.10">Jl 3.10</span>;
+            <span class="verse" data-verse="1Co 16.13">1Co 16.13</span>).
+          </p>
+        </div>
+
+        <div class="card" data-search="apatia engano pecado discernimento sensibilidade filosofias secularismo falsos ensinos">
+          <h3>2.2 Apatia, engano e pecado</h3>
+          <p>
+            Quando as disciplinas diminuem, o crente perde discernimento e sensibilidade: o que era firme pode virar superficial
+            e ser substituído por ideias humanas e enganosas
+            (<span class="verse" data-verse="Cl 2.8">Cl 2.8</span>),
+            normalizando o pecado
+            (<span class="verse" data-verse="1Jo 3.7,8">1Jo 3.7,8</span>).
+            Isso abre espaço para secularismo, falsos ensinos e valores do presente século
+            (<span class="verse" data-verse="Lc 18.8">Lc 18.8</span>;
+             <span class="verse" data-verse="2Pe 2.1-3">2Pe 2.1-3</span>).
+          </p>
+        </div>
+
+        <div class="card" data-search="teoria prática rotina oração palavra dia noite jejum cultos escola dominical hinos literatura">
+          <h3>2.3 Da teoria à prática (rotina espiritual)</h3>
+          <p>A lição chama para prática constante:</p>
+          <ul>
+            <li>Separar tempo diário para oração e Palavra.</li>
+            <li>Repetir ao longo do dia, mesmo em períodos curtos.</li>
+            <li>Encerrar o dia com Bíblia e oração (<span class="verse" data-verse="Sl 55.17">Sl 55.17</span>; <span class="verse" data-verse="Dn 6.10">Dn 6.10</span>).</li>
+            <li>Jejuns regulares; constância nos cultos (especialmente oração/consagração).</li>
+            <li>Escola Dominical como disciplina espiritual.</li>
+            <li>Edificação com hinos e literatura sadia (<span class="verse" data-verse="1Tm 4.13">1Tm 4.13</span>; <span class="verse" data-verse="2Tm 4.13">2Tm 4.13</span>).</li>
+          </ul>
+
+          <div class="divider"></div>
+          <p class="muted">
+            Versículos citados neste tópico:
+            <span class="verse" data-verse="Hb 12.12">Hb 12.12</span>
+            <span class="verse" data-verse="Jl 3.10">Jl 3.10</span>
+            <span class="verse" data-verse="1Co 16.13">1Co 16.13</span>
+            <span class="verse" data-verse="Cl 2.8">Cl 2.8</span>
+            <span class="verse" data-verse="1Jo 3.7,8">1Jo 3.7,8</span>
+            <span class="verse" data-verse="Lc 18.8">Lc 18.8</span>
+            <span class="verse" data-verse="2Pe 2.1-3">2Pe 2.1-3</span>
+            <span class="verse" data-verse="Sl 55.17">Sl 55.17</span>
+            <span class="verse" data-verse="Dn 6.10">Dn 6.10</span>
+            <span class="verse" data-verse="1Tm 4.13">1Tm 4.13</span>
+            <span class="verse" data-verse="2Tm 4.13">2Tm 4.13</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-3">
+        <h2 class="title">3) Disciplinas e luta espiritual</h2>
+
+        <div class="card" data-search="batalha espiritual principados potestades ciladas inimigo família perseverança oração espírito vida abundante guarda">
+          <h3>3.1 As astúcias do Maligno</h3>
+          <p>
+            Há uma batalha espiritual real. O cristão enfrenta forças malignas e estratégias do inimigo
+            (<span class="verse" data-verse="Ef 6.12">Ef 6.12</span>).
+            Por isso, precisa vigilância e firmeza contra ciladas
+            (<span class="verse" data-verse="Ef 6.11">Ef 6.11</span>).
+            O inimigo quer destruir e atingir a pessoa e sua família
+            (<span class="verse" data-verse="Jo 10.10">Jo 10.10</span>;
+             <span class="verse" data-verse="1Pe 5.8,9">1Pe 5.8,9</span>).
+            A perseverança em oração no Espírito é arma de resistência
+            (<span class="verse" data-verse="Ef 6.18">Ef 6.18</span>).
+            Cristo dá vida abundante e guarda os seus
+            (<span class="verse" data-verse="Jo 10.28">Jo 10.28</span>).
+          </p>
+        </div>
+
+        <div class="card" data-search="evitar distrações administrar tempo celular redes culto foco">
+          <h3>3.2 Evitando distrações</h3>
+          <p>
+            Para manter as disciplinas, é necessário administrar bem o tempo
+            (<span class="verse" data-verse="Ef 5.15,16">Ef 5.15,16</span>).
+            A lição aplica isso às distrações modernas (especialmente celular/redes), que “roubam” foco até no culto.
+          </p>
+
+          <div class="divider"></div>
+          <p class="muted">
+            Versículos citados neste tópico:
+            <span class="verse" data-verse="Ef 6.12">Ef 6.12</span>
+            <span class="verse" data-verse="Ef 6.11">Ef 6.11</span>
+            <span class="verse" data-verse="Jo 10.10">Jo 10.10</span>
+            <span class="verse" data-verse="1Pe 5.8,9">1Pe 5.8,9</span>
+            <span class="verse" data-verse="Ef 6.18">Ef 6.18</span>
+            <span class="verse" data-verse="Jo 10.28">Jo 10.28</span>
+            <span class="verse" data-verse="Ef 5.15,16">Ef 5.15,16</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-conc">
+        <h2 class="title">Conclusão (chamado à prática)</h2>
+
+        <div class="card" data-search="conclusão vitória resistir mal alimento diário nutrir espírito continuamente">
+          <p>
+            As disciplinas espirituais fortalecem para viver em vitória e resistir ao mal
+            (<span class="verse" data-verse="Lc 10.19,20">Lc 10.19,20</span>;
+             <span class="verse" data-verse="Mc 16.17,18">Mc 16.17,18</span>).
+            Assim como o corpo precisa de alimento diário, o espírito também precisa ser nutrido continuamente
+            (<span class="verse" data-verse="1Ts 5.17">1Ts 5.17</span>;
+             <span class="verse" data-verse="1Pe 2.2,3">1Pe 2.2,3</span>).
+          </p>
+          <div class="divider"></div>
+          <p class="muted">
+            Versículos citados na conclusão:
+            <span class="verse" data-verse="Lc 10.19,20">Lc 10.19,20</span>
+            <span class="verse" data-verse="Mc 16.17,18">Mc 16.17,18</span>
+            <span class="verse" data-verse="1Ts 5.17">1Ts 5.17</span>
+            <span class="verse" data-verse="1Pe 2.2,3">1Pe 2.2,3</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-leituras">
+        <h2 class="title">Leitura diária (referências mantidas)</h2>
+        <div class="card" data-search="leitura diária segunda terça quarta quinta sexta sábado">
+          <ul>
+            <li>Segunda: <span class="verse" data-verse="Mt 4.1,2">Mt 4.1,2</span></li>
+            <li>Terça: <span class="verse" data-verse="Lc 6.12">Lc 6.12</span></li>
+            <li>Quarta: <span class="verse" data-verse="Dn 6.10">Dn 6.10</span></li>
+            <li>Quinta: <span class="verse" data-verse="2Tm 3.12">2Tm 3.12</span></li>
+            <li>Sexta: <span class="verse" data-verse="At 8.2">At 8.2</span></li>
+            <li>Sábado: <span class="verse" data-verse="1Pe 3.1-5">1Pe 3.1-5</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section" id="sec-classe">
+        <h2 class="title">Texto em classe (mantido integralmente, como no material)</h2>
+        <div class="card" data-search="1 timóteo 4 6 7 8 13 14 15 16">
+          <p class="muted">Clique na referência para abrir em modal:</p>
+          <p>
+            <span class="verse" data-verse="1Tm 4.6-8,13-16">1 Timóteo 4.6-8,13-16</span>
+          </p>
+          <div class="divider"></div>
+          <pre id="classeInline" style="margin:0; white-space:pre-wrap; border-radius:14px; padding:12px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); color:rgba(234,240,255,.92); font-size:13px; line-height:1.55;"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-label="Versículos">
+    <div class="modal">
+      <div class="mh">
+        <h4 id="modalTitle">Versículo</h4>
+        <button class="ghost" id="xBtn" type="button">Fechar</button>
+      </div>
+      <div class="mb">
+        <pre id="modalBody"></pre>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="copyBtn" type="button">Copiar</button>
+        <button class="primary" id="okBtn" type="button">OK</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Dicionário com alguns textos bíblicos principais da lição.
-    // Traduções em português (forma resumida, mantendo o sentido do versículo).
-    const verses = {
-      "gn2-7": {
-        ref: "Gênesis 2.7",
-        text: "Então formou o Senhor Deus o homem do pó da terra e soprou em suas narinas o fôlego da vida; e o homem passou a ser alma vivente."
-      },
-      "ec12-7": {
-        ref: "Eclesiastes 12.7",
-        text: "E o pó volte à terra como o era, e o espírito volte a Deus, que o deu."
-      },
-      "zc12-1": {
-        ref: "Zacarias 12.1",
-        text: "Peso da palavra do Senhor sobre Israel. Fala o Senhor, que estende os céus, que funda a terra e que forma o espírito do homem dentro dele."
-      },
-      "jo4-24": {
-        ref: "João 4.24",
-        text: "Deus é espírito, e importa que os que o adoram o adorem em espírito e em verdade."
-      },
-      "jo32-8": {
-        ref: "Jó 32.8",
-        text: "Na verdade, há um espírito no homem, e o sopro do Todo-Poderoso o faz sábio."
-      },
-      "fm1-25": {
-        ref: "Filemom 1.25",
-        text: "A graça de nosso Senhor Jesus Cristo seja com o vosso espírito."
-      },
-      "pv16-18": {
-        ref: "Provérbios 16.18–19",
-        text: "A soberba precede a ruína, e a altivez de espírito precede a queda. Melhor é ser humilde de espírito com os mansos do que repartir o despojo com os soberbos."
-      },
-      "rm12-11": {
-        ref: "Romanos 12.11",
-        text: "No zelo, não sejais remissos; sede fervorosos de espírito, servindo ao Senhor."
-      },
-      "at7-59": {
-        ref: "Atos 7.59",
-        text: "Apedrejavam Estêvão, que orava e dizia: Senhor Jesus, recebe o meu espírito."
-      },
-      "tm4-22": {
-        ref: "2 Timóteo 4.22",
-        text: "O Senhor Jesus Cristo seja com o teu espírito. A graça seja convosco."
-      },
-      "ts5-23": {
-        ref: "1 Tessalonicenses 5.23",
-        text: "E o mesmo Deus de paz vos santifique em tudo; e o vosso espírito, alma e corpo sejam plenamente conservados irrepreensíveis para a vinda de nosso Senhor Jesus Cristo."
-      },
-      "hb4-12": {
-        ref: "Hebreus 4.12",
-        text: "Porque a palavra de Deus é viva e eficaz, e mais penetrante do que espada alguma de dois gumes, e penetra até à divisão de alma e espírito, e de juntas e medulas, e é apta para discernir os pensamentos e intenções do coração."
-      },
-      "tg3-13-16": {
-        ref: "Tiago 3.13–16",
-        text: "Quem é sábio e entendido entre vós? Mostre pelo bom procedimento as suas obras em mansidão de sabedoria. Mas, se tendes amargo ciúme e sentimento faccioso em vosso coração, não vos glorieis, nem mintais contra a verdade. Esta não é a sabedoria que vem do alto; antes é terrena, animal e diabólica. Porque, onde há inveja e sentimento faccioso, aí há confusão e toda obra má."
-      },
-      "ne4-1-8": {
-        ref: "Neemias 4.1–8 (resumo)",
-        text: "Sambalate, ouvindo que edificávamos o muro, ardeu em ira e se indignou muito, escarnecendo dos judeus. Com seus aliados, conspirou para vir contra Jerusalém e causar confusão. Porém Neemias recorreu à oração e redobrou a vigilância."
-      },
-      "mt15-19": {
-        ref: "Mateus 15.19",
-        text: "Porque do coração procedem maus pensamentos, mortes, adultérios, prostituições, furtos, falsos testemunhos e blasfêmias."
-      },
-      "ez36-26-27": {
-        ref: "Ezequiel 36.26–27",
-        text: "Dar-vos-ei um coração novo e porei dentro de vós um espírito novo; tirarei de vós o coração de pedra e vos darei um coração de carne. Porei dentro de vós o meu Espírito e farei que andeis nos meus estatutos, e guardeis os meus juízos e os observeis."
-      },
-      "rm8-10-13": {
-        ref: "Romanos 8.10–13 (resumo)",
-        text: "Se Cristo está em vós, o corpo, na verdade, está morto por causa do pecado, mas o espírito vive por causa da justiça. Pelo Espírito mortificais as obras do corpo, e vivereis."
-      },
-      "rm6-14": {
-        ref: "Romanos 6.14",
-        text: "Porque o pecado não terá domínio sobre vós, pois não estais debaixo da lei, mas debaixo da graça."
-      },
-      "hb10-10": {
-        ref: "Hebreus 10.10",
-        text: "Nessa vontade é que temos sido santificados pela oferta do corpo de Jesus Cristo, feita uma vez para sempre."
-      },
-      "rm8-2-4": {
-        ref: "Romanos 8.2–4",
-        text: "Porque a lei do Espírito de vida, em Cristo Jesus, te livrou da lei do pecado e da morte. Pois o que a lei não podia fazer, Deus o fez enviando seu Filho em semelhança da carne do pecado, para que a justa exigência da lei se cumprisse em nós, que não andamos segundo a carne, mas segundo o Espírito."
-      },
-      "fp2-3-8": {
-        ref: "Filipenses 2.3–8 (resumo)",
-        text: "Nada façais por contenda ou por vanglória, mas por humildade, cada um considerando os outros superiores a si mesmo. Haja em vós o mesmo sentimento que houve também em Cristo Jesus, que se humilhou a si mesmo, tornando-se obediente até à morte, e morte de cruz."
-      },
-      "tm2-24": {
-        ref: "2 Timóteo 2.24",
-        text: "E ao servo do Senhor não convém contender, mas ser manso para com todos, apto para ensinar, sofredor."
-      },
-      "jo3-5-8": {
-        ref: "João 3.5–8",
-        text: "Jesus respondeu: Em verdade, em verdade te digo que, se alguém não nascer da água e do Espírito, não pode entrar no reino de Deus. O que é nascido da carne é carne, e o que é nascido do Espírito é espírito. Não te admires de eu te dizer: importa-vos nascer de novo. O vento sopra onde quer; ouves a sua voz, mas não sabes de onde vem nem para onde vai. Assim é todo aquele que é nascido do Espírito."
-      },
-      "ef2-1-6": {
-        ref: "Efésios 2.1–6 (resumo)",
-        text: "Ele vos vivificou, estando vós mortos em vossas ofensas e pecados, e nos ressuscitou juntamente com Cristo, e com ele nos fez assentar nas regiões celestiais."
-      },
-      "tm3-5": {
-        ref: "2 Timóteo 3.5",
-        text: "Tendo aparência de piedade, mas negando-lhe o poder. Afasta-te também desses."
-      },
-      "tm4-3": {
-        ref: "2 Timóteo 4.3",
-        text: "Porque virá tempo em que não suportarão a sã doutrina; mas, desejando ouvir coisas agradáveis, ajuntarão para si mestres segundo as suas próprias cobiças."
-      },
-      "jo4-20": {
-        ref: "João 4.20",
-        text: "Nossos pais adoraram neste monte, e vós dizeis que é em Jerusalém o lugar onde se deve adorar."
-      },
-      "jo7-38": {
-        ref: "João 7.38",
-        text: "Quem crê em mim, como diz a Escritura, do seu interior fluirão rios de água viva."
-      },
-      "sl51-17": {
-        ref: "Salmo 51.17",
-        text: "Sacrifícios agradáveis a Deus são o espírito quebrantado; coração quebrantado e contrito não o desprezarás, ó Deus."
-      },
-      "co11-3": {
-        ref: "2 Coríntios 11.3",
-        text: "Mas temo que, assim como a serpente enganou Eva com a sua astúcia, assim também sejam de alguma sorte corrompidos os vossos sentidos e se apartem da simplicidade que há em Cristo."
-      },
-      "is42-8": {
-        ref: "Isaías 42.8",
-        text: "Eu sou o Senhor; este é o meu nome; a minha glória, pois, não darei a outro, nem o meu louvor às imagens de escultura."
+    // Ícone pequeno para "ar tecnológico" nos chips de versículo
+    const iconSVG = `
+      <svg class="vicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M8 12h8M12 8v8" stroke="rgba(234,240,255,.85)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6.5 6.5l11 11" stroke="rgba(121,194,255,.35)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+
+    document.querySelectorAll(".verse").forEach(v => {
+      // adiciona ícone só uma vez
+      if (!v.dataset.icon) {
+        v.insertAdjacentHTML("afterbegin", iconSVG);
+        v.dataset.icon = "1";
       }
+    });
+
+    // Texto integral fornecido no seu estudo (não resumido)
+    const textoClasse = `1 Timóteo 4.6-8,13-16
+6 — Propondo estas coisas aos irmãos, serás bom ministro de Jesus Cristo, criado com as palavras da fé e da boa doutrina que tens seguido.
+7 — Mas rejeita as fábulas profanas e de velhas e exercita-te a ti mesmo em piedade.
+8 — Porque o exercício corporal para pouco aproveita, mas a piedade para tudo é proveitosa, tendo a promessa da vida presente e da que há de vir.
+13 — Persiste em ler, exortar e ensinar, até que eu vá.
+14 — Não desprezes o dom que há em ti, o qual te foi dado por profecia, com a imposição das mãos do presbitério.
+15 — Medita estas coisas, ocupa-te nelas, para que o teu aproveitamento seja manifesto a todos.
+16 — Tem cuidado de ti mesmo e da doutrina; persevera nestas coisas; porque, fazendo isto, te salvarás, tanto a ti mesmo como aos que te ouvem.`;
+
+    document.getElementById("classeInline").textContent = textoClasse;
+
+    // Base de versículos: já preenchidos apenas com o que você forneceu no material.
+    // (Os demais ficam prontos para você colar o texto integral da Bíblia que você usa.)
+    const verses = {
+      "1Tm 4.6-8,13-16": textoClasse,
+      "1Tm 4.8": "Porque o exercício corporal para pouco aproveita, mas a piedade para tudo é proveitosa, tendo a promessa da vida presente e da que há de vir."
     };
 
-    // Modal
-    const modalBackdrop = document.getElementById("modal-backdrop");
-    const modalTitle = document.getElementById("modal-title");
-    const modalRef = document.getElementById("modal-ref");
-    const modalBody = document.getElementById("modal-body");
-    const modalClose = document.getElementById("modal-close");
-    const modalOk = document.getElementById("modal-ok");
+    const backdrop = document.getElementById("backdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody  = document.getElementById("modalBody");
+    const xBtn = document.getElementById("xBtn");
+    const okBtn = document.getElementById("okBtn");
+    const copyBtn = document.getElementById("copyBtn");
 
-    function openModal(verseId) {
-      const verse = verses[verseId];
-      if (!verse) return;
-      modalTitle.textContent = "Texto bíblico";
-      modalRef.textContent = verse.ref;
-      modalBody.innerHTML = `<p>${verse.text}</p>`;
-      modalBackdrop.style.display = "flex";
+    function openModal(ref){
+      modalTitle.textContent = ref;
+      const text = (verses[ref] || "").trim();
+
+      if (text.length){
+        modalBody.textContent = text;
+      } else {
+        modalBody.textContent =
+`Texto não inserido aqui.
+
+✅ Este HTML mantém o seu ESTUDO completo.
+➕ Se você quiser, cole o texto integral desse versículo (na sua tradução) dentro do objeto "verses" no script.`;
+      }
+
+      backdrop.style.display = "flex";
     }
 
-    function closeModal() {
-      modalBackdrop.style.display = "none";
+    function closeModal(){
+      backdrop.style.display = "none";
     }
 
-    document.querySelectorAll(".verse-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-verse-id");
-        openModal(id);
+    document.querySelectorAll(".verse").forEach(el=>{
+      el.addEventListener("click", ()=> openModal(el.dataset.verse));
+    });
+
+    xBtn.addEventListener("click", closeModal);
+    okBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e)=>{ if(e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && backdrop.style.display==="flex") closeModal(); });
+
+    copyBtn.addEventListener("click", async ()=>{
+      const ref = modalTitle.textContent;
+      const text = modalBody.textContent;
+      try{
+        await navigator.clipboard.writeText(`${ref}\n\n${text}`);
+        copyBtn.textContent = "Copiado ✓";
+        setTimeout(()=> copyBtn.textContent = "Copiar", 1200);
+      }catch{
+        alert("Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.");
+      }
+    });
+
+    // Navegação via tags
+    document.querySelectorAll(".tag").forEach(t=>{
+      t.addEventListener("click", ()=>{
+        const sel = t.getAttribute("data-jump");
+        const el = document.querySelector(sel);
+        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
       });
     });
 
-    modalClose.addEventListener("click", closeModal);
-    modalOk.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModal();
+    // Pesquisa rápida no estudo (filtra cards)
+    const input = document.getElementById("searchInput");
+    const cards = Array.from(document.querySelectorAll(".card"));
+
+    input.addEventListener("input", ()=>{
+      const q = input.value.trim().toLowerCase();
+      cards.forEach(c=>{
+        const hay = (c.getAttribute("data-search") || "").toLowerCase() + " " + c.innerText.toLowerCase();
+        c.style.display = (!q || hay.includes(q)) ? "" : "none";
+      });
     });
 
-    // Perguntas de revisão (toggle)
-    document.querySelectorAll(".qa-item").forEach(item => {
-      const question = item.querySelector(".qa-question");
-      const toggle = item.querySelector(".qa-toggle");
-      question.addEventListener("click", () => {
-        const isOpen = item.classList.contains("open");
-        document.querySelectorAll(".qa-item").forEach(i => i.classList.remove("open"));
-        if (!isOpen) item.classList.add("open");
-        document.querySelectorAll(".qa-toggle").forEach(t => t.textContent = "mostrar");
-        if (!isOpen) toggle.textContent = "ocultar";
-      });
+    // Botão: abrir texto de classe direto no modal
+    document.getElementById("expandAllBtn").addEventListener("click", ()=>{
+      openModal("1Tm 4.6-8,13-16");
     });
   </script>
 </body>
 </html>
+
+
